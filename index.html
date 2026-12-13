@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario Electoral 2027</title>
+<meta name="description" content="Calendario electoral de Santa Fe, primer semestre 2027: cierre de listas, campaña, veda, debate, PASO y generales, con cuentas regresivas.">
+<meta property="og:title" content="Calendario Electoral 2027">
+<meta property="og:description" content="Elecciones Santa Fe, primer semestre 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%93%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #EDE6D8;
+    --text: #15202F;
+    --dim: #5C5748;
+    --line: rgba(21,32,47,0.14);
+    --card: #F6F1E7;
+    --weekend: #EAE2D1;
+    --c-eleccion: #15202F;
+    --c-eleccion-text: #F2EDE1;
+    --c-cierre: #B47A1E;
+    --c-campana: #3E5A78;
+    --c-publicidad: #2B6459;
+    --c-prohib: #7A4A8C;
+    --c-veda: #B23A3A;
+    --c-debate: #C2571A;
+    --c-feriado: #C62828;
+    --c-encuestas: #7A6A2B;
+    --c-creo: #B0457A;
+    --c-concejo: #1F7A8C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121A28; --text: #F2EDE1; --dim: #B6AF9C; --line: rgba(242,237,225,0.16);
+      --card: #1A2335; --weekend: #151D2E;
+      --c-eleccion: #F2EDE1; --c-eleccion-text: #121A28;
+      --c-cierre: #E3AB4C; --c-campana: #7FA3C9; --c-publicidad: #5FB3A0;
+      --c-prohib: #C39BD3; --c-veda: #E57C7C; --c-debate: #F0904F; --c-feriado: #D32F2F; --c-encuestas: #CDB86A; --c-creo: #E58DB8; --c-concejo: #6CC3D5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121A28; --text: #F2EDE1; --dim: #B6AF9C; --line: rgba(242,237,225,0.16);
+    --card: #1A2335; --weekend: #151D2E;
+    --c-eleccion: #F2EDE1; --c-eleccion-text: #121A28;
+    --c-cierre: #E3AB4C; --c-campana: #7FA3C9; --c-publicidad: #5FB3A0;
+    --c-prohib: #C39BD3; --c-veda: #E57C7C; --c-debate: #F0904F; --c-feriado: #D32F2F; --c-encuestas: #CDB86A; --c-creo: #E58DB8; --c-concejo: #6CC3D5;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Public Sans', system-ui, -apple-system, sans-serif; line-height: 1.5; }
+  .page { max-width: 780px; margin: 0 auto; padding: 36px 16px 56px; }
+
+  header { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-family: 'Spectral', Georgia, serif; font-weight: 600; font-size: clamp(28px, 7vw, 40px); line-height: 1.12; letter-spacing: -0.01em; }
+  header p.sub { margin: 8px 0 0; font-family: 'Spectral', Georgia, serif; font-style: italic; font-size: 18px; color: var(--dim); }
+
+  .clock { margin: 22px 0 30px; }
+  .clock h2 { margin: 0 0 4px; font-family: 'Spectral', Georgia, serif; font-weight: 600; font-size: 26px; }
+  .clock .clock-note { margin: 0 0 14px; font-size: 13px; color: var(--dim); }
+  .cd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .cd { background: var(--card); border-radius: 10px; padding: 12px 14px 14px; border-top: 3px solid var(--k); }
+  .cd .cd-title { font-weight: 600; font-size: 14.5px; }
+  .cd .cd-sub { font-size: 12.5px; color: var(--dim); margin-top: 1px; min-height: 18px; }
+  .cd .cd-time { display: flex; gap: 5px; margin-top: 10px; }
+  .cd .u { flex: 1; text-align: center; }
+  .cd .u b { display: block; background: var(--c-eleccion); color: var(--c-eleccion-text); border-radius: 5px; padding: 6px 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .cd .u i { display: block; font-style: normal; font-size: 11px; color: var(--dim); margin-top: 3px; }
+  .cd .done { font-size: 13.5px; color: var(--dim); margin-top: 10px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .chip .sw { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .chip[aria-pressed="false"] { opacity: 0.45; }
+  .chip[aria-pressed="false"] .sw { background: transparent; border: 1.5px solid var(--c); }
+  .chip:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  .month { margin-bottom: 40px; }
+  .month h2 { margin: 0 0 12px; font-family: 'Spectral', Georgia, serif; font-weight: 600; font-size: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .dow { font-size: 11.5px; color: var(--dim); text-align: center; padding-bottom: 3px; }
+  .day { min-height: 64px; border-radius: 6px; padding: 4px 4px 5px; background: var(--card); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .day.empty { background: transparent; }
+  .day.weekend { background: var(--weekend); }
+  .day .num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; }
+  .day .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2px; }
+  .day .dots { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .dot.hollow { background: transparent; border: 2px solid var(--c); }
+  .stripes { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+  .stripe { height: 4px; border-radius: 2px; background: var(--c); }
+  .cl { display: none; font-size: 8.5px; line-height: 1.15; font-weight: 600; color: var(--c); margin-top: 2px; }
+  @media (min-width: 560px) { .cl { display: block; } .day { min-height: 82px; } }
+  .day.election { background: var(--c-eleccion); color: var(--c-eleccion-text); }
+  .day.election .cl { color: var(--c-eleccion-text); }
+  .day.holiday { background: var(--c-feriado); color: #fff; }
+  .day.holiday .cl { color: #fff; }
+  .day.election .etag { font-size: 10.5px; font-weight: 600; line-height: 1.1; }
+
+  .agenda { list-style: none; margin: 16px 0 0; padding: 0; }
+  .entry { display: grid; grid-template-columns: 6px 92px 1fr; gap: 0 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .entry:last-child { border-bottom: 1px solid var(--line); }
+  .entry .mark { border-radius: 3px; background: var(--c); }
+  .entry .when { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 500; line-height: 1.45; }
+  .entry .title { font-weight: 600; font-size: 15px; }
+  .entry .detail { font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+  .entry .state { font-size: 12px; color: var(--c); margin-top: 4px; font-weight: 500; }
+  .empty-month { font-size: 14px; color: var(--dim); padding: 12px 0; }
+
+  .notes { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .notes h2 { font-family: 'Spectral', Georgia, serif; font-weight: 600; font-size: 24px; margin: 0 0 12px; }
+  .notes ol { margin: 0; padding-left: 20px; }
+  .notes li { margin-bottom: 10px; font-size: 14.5px; }
+
+  @media (max-width: 460px) {
+    .entry { grid-template-columns: 5px 74px 1fr; gap: 0 10px; }
+    .day { min-height: 58px; padding: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Calendario Electoral 2027</h1>
+    <p class="sub">Elecciones Santa Fe, primer semestre 2027.</p>
+  </header>
+
+  <section class="clock" aria-label="Cuenta regresiva">
+    <h2>Reloj electoral</h2>
+    <p class="clock-note">Cuenta regresiva hasta las 0 h de cada fecha (hora de Argentina), salvo la Asamblea Creo (9:00 h), la apertura de sesiones del Concejo (12:00 h), las PASO y las generales (8:00 h) y el debate (20:00 h).</p>
+    <div class="cd-grid" id="clock"></div>
+  </section>
+
+  <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo de hito"></div>
+
+  <div id="months"></div>
+
+  <section class="notes">
+    <h2>Para tener en cuenta</h2>
+    <ol>
+      <li><strong>Carnaval cae entre los dos cierres.</strong> Las alianzas cierran el domingo 7/2 y las listas el viernes 12/2, pero el 8 y 9/2 son feriado: quedan tres días hábiles (10, 11 y 12/2) para ese tramo.</li>
+      <li><strong>La campaña de las PASO arranca antes del fin de semana largo de Semana Santa.</strong> El 19/3 empieza el período de campaña y del miércoles 24 al domingo 28/3 hay cinco días corridos con dos feriados y un día no laborable.</li>
+      <li><strong>El debate cae dentro de varias restricciones a la vez.</strong> La norma lo exige dentro de los 15 días previos a las generales; el domingo 6/6 (fecha estimada) coincide con el inicio de la veda de encuestas y con los 15 días sin inauguraciones ni lanzamiento de planes.</li>
+      <li><strong>Entre las PASO y el 14/5 no habría período de campaña.</strong> Si la regla de 30 días corridos se aplica tal cual, la campaña de las generales recién se habilita ese día. Es una lectura de la regla, no una cita textual: conviene verificarla en el texto del Código.</li>
+      <li><strong>Puentes turísticos 2027: sin decreto.</strong> La Ley 27.399 permite hasta tres días no laborables turísticos (lunes o viernes) y exigía fijarlos 50 días antes de fin de año. Según las fuentes consultadas, el plazo venció (26/11/2026) sin publicación en el Boletín Oficial, así que el calendario no marca ninguno. El lunes 24/5 es un candidato (haría un fin de semana de cuatro días con el 25/5), pero es una hipótesis. Güemes pasaría al lunes 21/6, ya después de las generales.</li>
+      <li><strong>Rosario vota además a los convencionales estatuyentes</strong> que redactarán la primera Carta Orgánica de la ciudad.</li>
+    </ol>
+  </section>
+
+</div>
+
+<script>
+  const CATS = {
+    eleccion:   { label: 'Elecciones',                    css: '--c-eleccion' },
+    cierre:     { label: 'Cierres de alianzas y listas',  css: '--c-cierre' },
+    campana:    { label: 'Período de campaña',            css: '--c-campana' },
+    publicidad: { label: 'Publicidad audiovisual',        css: '--c-publicidad' },
+    actos:      { label: 'Prohibición de actos de gobierno', css: '--c-prohib' },
+    encuestas:  { label: 'Sin difusión de encuestas',     css: '--c-encuestas' },
+    veda:       { label: 'Veda',                          css: '--c-veda' },
+    debate:     { label: 'Debate',                        css: '--c-debate' },
+    creo:       { label: 'Asamblea Creo',                 css: '--c-creo' },
+    concejo:    { label: 'Apertura de sesiones del Concejo', css: '--c-concejo' },
+    feriado:    { label: 'Feriados',                      css: '--c-feriado' }
+  };
+  const STRIPE_ORDER = ['campana', 'publicidad', 'actos', 'encuestas', 'veda', 'debate'];
+
+  const STATE = {
+    anunciado: 'Cronograma anunciado por el gobierno provincial (6/10/2026)',
+    decreto:   'Fijado por el Decreto 2759/2026 (1/12/2026)',
+    regla:     'Regla del Código Electoral, fecha según el calendario oficial',
+    estimado:  'Fecha estimada, no fijada en la norma',
+    verificar: '',
+    propio:    '',
+    dato:      '',
+    feriado:   'Feriado nacional',
+    nolab:     'Día no laborable'
+  };
+
+  const MASS = 'Eventos masivos prohibidos desde 6 hs antes de la apertura de urnas hasta 2 hs después del cierre. Venta de alcohol: las fuentes difieren sobre la franja (de 2 a 20 hs, o la misma ventana de los eventos); confirmar en el texto.';
+
+  const EVENTS = [
+    { cat: 'feriado', start: '2027-01-01', title: 'Año Nuevo', detail: 'Viernes. Fin de semana largo hasta el domingo 3/1.', state: 'feriado' },
+    { cat: 'creo', start: '2027-01-30', time: '9:00 h', title: 'Asamblea Creo', detail: 'Sábado 30 de enero de 2027, a las 9:00 h.', state: 'propio' },
+
+    { cat: 'cierre', start: '2027-02-07', title: 'Cierre de inscripción de alianzas y frentes', detail: 'Cae domingo.', state: 'anunciado' },
+    { cat: 'feriado', start: '2027-02-08', title: 'Lunes de Carnaval', detail: 'Fin de semana de cuatro días: del sábado 6 al martes 9/2.', state: 'feriado' },
+    { cat: 'feriado', start: '2027-02-09', title: 'Martes de Carnaval', detail: 'Feriado inamovible.', state: 'feriado' },
+    { cat: 'cierre', start: '2027-02-12', title: 'Cierre de presentación de listas de candidatos', detail: 'Tres días hábiles después de Carnaval.', state: 'anunciado' },
+
+    { cat: 'concejo', start: '2027-03-04', time: '12:00 h', title: 'Apertura de Sesiones Ordinarias del Concejo Municipal', detail: 'Jueves 4 de marzo de 2027, a las 12:00 h.', state: 'dato' },
+    { cat: 'campana', start: '2027-03-19', end: '2027-04-15', title: 'Período de campaña para las PASO', detail: 'Se habilita 30 días corridos antes y termina 48 hs antes de la elección.', state: 'regla' },
+    { cat: 'feriado', start: '2027-03-24', title: 'Día de la Memoria por la Verdad y la Justicia', detail: 'Miércoles.', state: 'feriado' },
+    { cat: 'feriado', start: '2027-03-25', title: 'Jueves Santo', detail: 'No es feriado: cada empleador decide si se trabaja. Con el 24/3 y el Viernes Santo, la semana tiene dos días hábiles seguros (lunes 22 y martes 23).', state: 'nolab' },
+    { cat: 'feriado', start: '2027-03-26', title: 'Viernes Santo', detail: 'Fin de semana largo hasta el domingo 28/3.', state: 'feriado' },
+    { cat: 'publicidad', start: '2027-03-29', end: '2027-04-15', title: 'Publicidad en medios audiovisuales habilitada (PASO)', detail: '20 días corridos antes de la elección.', state: 'regla' },
+
+    { cat: 'feriado', start: '2027-04-02', title: 'Día del Veterano y de los Caídos en Malvinas', detail: 'Viernes.', state: 'feriado' },
+    { cat: 'actos', start: '2027-04-03', end: '2027-04-18', title: 'Prohibición de actos de gobierno (PASO)', detail: 'Durante los 15 días previos quedan prohibidas las inauguraciones de obras públicas y el anuncio, lanzamiento o promoción de planes, programas o beneficios colectivos que puedan influir en el electorado.', state: 'regla' },
+    { cat: 'encuestas', start: '2027-04-11', end: '2027-04-18', title: 'Sin difusión de encuestas (PASO)', detail: 'Desde 7 días antes hasta 5 hs después del cierre.', state: 'verificar' },
+    { cat: 'veda', start: '2027-04-16', end: '2027-04-18', title: 'Veda electoral (PASO)', detail: 'Desde 48 hs antes: prohibida la actividad de campaña y la propaganda, incluida la publicidad paga en redes y plataformas digitales. Siguen permitidas las publicaciones personales sin pauta.', state: 'regla' },
+    { cat: 'eleccion', start: '2027-04-18', time: '8:00 h', tag: 'PASO', title: 'PASO provinciales', detail: 'Cinco boletas únicas. ' + MASS, state: 'decreto' },
+
+    { cat: 'feriado', start: '2027-05-01', title: 'Día del Trabajador', detail: 'Cae sábado y es inamovible: no se traslada.', state: 'feriado' },
+    { cat: 'campana', start: '2027-05-14', end: '2027-06-10', title: 'Período de campaña para las generales', detail: 'Se habilita 30 días corridos antes y termina 48 hs antes de la elección.', state: 'regla' },
+    { cat: 'publicidad', start: '2027-05-19', end: '2027-06-10', title: 'Publicidad en medios audiovisuales habilitada (generales)', detail: '25 días corridos antes de la elección.', state: 'regla' },
+    { cat: 'feriado', start: '2027-05-25', title: 'Día de la Revolución de Mayo', detail: 'Martes, en plena campaña de las generales. El lunes 24/5 podría ser puente turístico: aún sin decreto.', state: 'feriado' },
+    { cat: 'debate', start: '2027-05-29', end: '2027-06-12', title: 'Ventana para el debate obligatorio de candidatos a gobernador', detail: 'Debe realizarse dentro de los 15 días previos a las generales y lo organiza el juez electoral.', state: 'regla' },
+    { cat: 'actos', start: '2027-05-29', end: '2027-06-13', title: 'Prohibición de actos de gobierno (generales)', detail: 'Mismos 15 días previos que en las PASO: sin inauguraciones de obras públicas ni lanzamiento o promoción de planes, programas o beneficios colectivos.', state: 'regla' },
+
+    { cat: 'debate', start: '2027-06-06', time: '20:00 h', title: 'Debate entre candidatos a gobernador', detail: 'Domingo previo a las generales, a las 20:00 h. Coincide con el inicio de la veda de encuestas.', state: 'estimado', hollow: true },
+    { cat: 'encuestas', start: '2027-06-06', end: '2027-06-13', title: 'Sin difusión de encuestas (generales)', detail: 'Desde 7 días antes hasta 5 hs después del cierre.', state: 'verificar' },
+    { cat: 'veda', start: '2027-06-11', end: '2027-06-13', title: 'Veda electoral (generales)', detail: 'Mismas reglas que en las PASO: 48 hs sin campaña ni propaganda, con pauta digital incluida.', state: 'regla' },
+    { cat: 'eleccion', start: '2027-06-13', time: '8:00 h', tag: 'Gral.', title: 'Elecciones generales provinciales y municipales', detail: 'Gobernador y vice, senadores departamentales, diputados provinciales, intendentes y concejales; en Rosario, también convencionales estatuyentes. Tres boletas únicas. ' + MASS, state: 'decreto' },
+
+    { cat: 'feriado', start: '2027-06-20', title: 'Paso a la Inmortalidad del Gral. Belgrano', detail: 'Domingo, una semana después de las generales. Inamovible.', state: 'feriado' },
+    { cat: 'feriado', start: '2027-06-21', title: 'Paso a la Inmortalidad del Gral. Güemes', detail: 'Lunes. Es el feriado del jueves 17/6 trasladado al lunes siguiente según la Ley 27.399; falta la confirmación oficial.', state: 'feriado' }
+  ];
+
+  const DAY = 86400000;
+  const toT = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const WD = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  const DOW = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+  const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio'];
+  const fmt = s => { const d = new Date(toT(s)); return `${WD[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`; };
+
+  const visible = new Set(Object.keys(CATS));
+
+
+  // Reloj
+  const CLOCKS = [
+    { title: 'Asamblea Creo', k: '--c-creo', targets: [{ d: '2027-01-30', time: '09:00', sub: 'sábado 30/1, 9:00 h' }] },
+    { title: 'Cierre de listas', k: '--c-cierre', targets: [{ d: '2027-02-12', sub: 'viernes 12/2' }] },
+    { title: 'Apertura de sesiones del Concejo', k: '--c-concejo', targets: [{ d: '2027-03-04', time: '12:00', sub: 'jueves 4/3, 12:00 h' }] },
+    { title: 'Inicio de campaña electoral', k: '--c-campana', targets: [{ d: '2027-03-19', sub: 'para las PASO, viernes 19/3' }, { d: '2027-05-14', sub: 'para las generales, viernes 14/5' }] },
+    { title: 'Prohibición de actos de gobierno', k: '--c-prohib', targets: [{ d: '2027-04-03', sub: 'previa a las PASO, sábado 3/4' }, { d: '2027-05-29', sub: 'previa a las generales, sábado 29/5' }] },
+    { title: 'PASO', k: '--c-eleccion', targets: [{ d: '2027-04-18', time: '08:00', sub: 'domingo 18/4, 8:00 h' }] },
+    { title: 'Debate entre candidatos', k: '--c-debate', targets: [{ d: '2027-06-06', time: '20:00', sub: 'domingo 6/6, 20:00 h' }] },
+    { title: 'Elecciones generales', k: '--c-eleccion', targets: [{ d: '2027-06-13', time: '08:00', sub: 'domingo 13/6, 8:00 h' }] }
+  ];
+  CLOCKS.forEach(c => c.targets.forEach(t => { t.t = new Date(t.d + 'T' + (t.time || '00:00') + ':00-03:00').getTime(); }));
+  const clockEl = document.getElementById('clock');
+  clockEl.innerHTML = CLOCKS.map((c, i) => `
+    <div class="cd" style="--k: var(${c.k})">
+      <div class="cd-title">${c.title}</div>
+      <div class="cd-sub" id="cd-sub-${i}"></div>
+      <div id="cd-body-${i}"></div>
+    </div>`).join('');
+  const pad2 = n => String(n).padStart(2, '0');
+  function tickClock() {
+    const now = Date.now();
+    CLOCKS.forEach((c, i) => {
+      const t = c.targets.find(x => x.t > now);
+      const sub = document.getElementById(`cd-sub-${i}`);
+      const body = document.getElementById(`cd-body-${i}`);
+      if (!t) { sub.textContent = ''; body.innerHTML = '<div class="done">Ya se cumplió esta fecha.</div>'; return; }
+      sub.textContent = t.sub;
+      const secs = Math.floor((t.t - now) / 1000);
+      const v = [Math.floor(secs / 86400), Math.floor((secs % 86400) / 3600), Math.floor((secs % 3600) / 60), secs % 60];
+      const L = ['días', 'horas', 'min', 'seg'];
+      body.innerHTML = `<div class="cd-time">${v.map((n, j) => `<div class="u"><b>${pad2(n)}</b><i>${L[j]}</i></div>`).join('')}</div>`;
+    });
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  // Filtros
+  const filters = document.getElementById('filters');
+  Object.entries(CATS).forEach(([key, c]) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'true');
+    b.style.setProperty('--c', `var(${c.css})`);
+    b.innerHTML = `<span class="sw"></span>${c.label}`;
+    b.addEventListener('click', () => {
+      if (visible.has(key)) visible.delete(key); else visible.add(key);
+      b.setAttribute('aria-pressed', visible.has(key) ? 'true' : 'false');
+      render();
+    });
+    filters.appendChild(b);
+  });
+
+  function activeOn(t) {
+    return EVENTS.filter(e => visible.has(e.cat) && toT(e.start) <= t && t <= toT(e.end || e.start));
+  }
+
+  function renderMonth(m) {
+    const first = Date.UTC(2027, m - 1, 1);
+    const offset = (new Date(first).getUTCDay() + 6) % 7;
+    const days = new Date(Date.UTC(2027, m, 0)).getUTCDate();
+
+    let cells = DOW.map(d => `<div class="dow">${d}</div>`).join('');
+    for (let i = 0; i < offset; i++) cells += '<div class="day empty"></div>';
+
+    for (let d = 1; d <= days; d++) {
+      const t = Date.UTC(2027, m - 1, d);
+      const wd = new Date(t).getUTCDay();
+      const evs = activeOn(t);
+      const election = evs.find(e => e.cat === 'eleccion');
+      const hol = evs.find(e => e.cat === 'feriado');
+      const dots = evs.filter(e => !e.end && ['cierre', 'debate', 'creo', 'concejo'].includes(e.cat))
+        .map(e => `<span class="dot${e.hollow ? ' hollow' : ''}" style="--c: var(${CATS[e.cat].css})"></span>`).join('');
+      const stripes = STRIPE_ORDER.map(cat => {
+        const has = evs.some(e => e.cat === cat && e.end);
+        return has ? `<span class="stripe" style="--c: var(${CATS[cat].css})"></span>` : '';
+      }).join('');
+      const cie = evs.find(e => e.cat === 'cierre');
+      const cre = evs.find(e => e.cat === 'creo');
+      const con = evs.find(e => e.cat === 'concejo');
+      const iso = `2027-${pad2(m)}-${pad2(d)}`;
+      const PSHORT = { campana: 'campaña', publicidad: 'publicidad audiovisual', encuestas: 'sin difusión de encuestas', debate: 'ventana del debate' };
+      const stl = evs.filter(e => e.end && e.start === iso && PSHORT[e.cat])
+        .map(e => `<span class="cl" style="--c: var(${CATS[e.cat].css})">Inicia: ${PSHORT[e.cat]}${e.cat === 'debate' ? '' : (e.start < '2027-05' ? ' (PASO)' : ' (generales)')}</span>`).join('');
+      const cl = (cre ? `<span class="cl" style="--c: var(--c-creo)">Asamblea Creo, 9 h</span>` : '') +
+        (con ? `<span class="cl" style="--c: var(--c-concejo)">Apertura sesiones Concejo, 12 h</span>` : '') +
+        stl +
+        (hol ? `<span class="cl">${hol.title}${hol.state === 'nolab' ? ' (no laborable)' : ''}</span>` : '') +
+        (cie ? `<span class="cl" style="--c: var(--c-cierre)">${cie.title.includes('listas') ? 'Cierre de listas' : 'Cierre de alianzas'}</span>` : '') +
+        (evs.some(e => e.cat === 'veda') ? `<span class="cl" style="--c: var(--c-veda)">${evs.some(e => e.cat === 'veda' && e.start === iso) ? 'Inicia: veda electoral' : 'Veda electoral'}</span>` : '') +
+        (evs.some(e => e.cat === 'actos') ? `<span class="cl" style="--c: var(--c-prohib)">${evs.some(e => e.cat === 'actos' && e.start === iso) ? 'Inicia: prohibición actos de gobierno' : 'Prohibición actos de gobierno'}</span>` : '');
+      const label = evs.length ? ` aria-label="${d} de ${MONTHS[m - 1]}: ${evs.map(e => e.title).join('; ')}"` : '';
+      const cls = `day${(wd === 0 || wd === 6) ? ' weekend' : ''}${election ? ' election' : ''}${hol ? ' holiday' : ''}`;
+      cells += `<div class="${cls}"${label}>
+        <div class="top"><span class="num">${d}</span><span class="dots">${dots}</span></div>
+        ${election ? `<span class="etag">${election.tag}</span>` : ''}
+        <div>${cl}</div>
+        <div class="stripes">${stripes}</div>
+      </div>`;
+    }
+
+    const list = EVENTS
+      .filter(e => visible.has(e.cat) && new Date(toT(e.start)).getUTCMonth() + 1 === m)
+      .sort((a, b) => toT(a.start) - toT(b.start));
+
+    const agenda = list.length
+      ? `<ul class="agenda">${list.map(e => `
+          <li class="entry" style="--c: var(${CATS[e.cat].css})">
+            <span class="mark"></span>
+            <div class="when">${e.end ? fmt(e.start) + '<br>al ' + fmt(e.end) : fmt(e.start) + (e.time ? '<br>' + e.time : '')}</div>
+            <div>
+              <div class="title">${e.title}</div>
+              ${e.detail ? `<div class="detail">${e.detail}</div>` : ''}
+              ${STATE[e.state] ? `<div class="state">${STATE[e.state]}</div>` : ''}
+            </div>
+          </li>`).join('')}</ul>`
+      : '<p class="empty-month">Sin hitos de los tipos seleccionados que empiecen este mes.</p>';
+
+    return `<section class="month"><h2>${MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} 2027</h2><div class="grid">${cells}</div>${agenda}</section>`;
+  }
+
+  function render() {
+    document.getElementById('months').innerHTML = [1, 2, 3, 4, 5, 6].map(renderMonth).join('');
+  }
+  render();
+</script>
+</body>
+</html>
